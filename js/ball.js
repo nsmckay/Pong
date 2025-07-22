@@ -31,11 +31,11 @@ export class Ball {
       if (paddleCollision(p1) || paddleCollision(p2)) {
         this.speedX *= -1;
       }
-  
-      // Reset if out of bounds
-      if (this.x < 0 || this.x > 800) {
-        this.reset(400, 300);
-      }
+
+      // Remove out-of-bounds reset; let Game handle it
+      // if (this.x < 0 || this.x > 800) {
+      //   this.reset(400, 300);
+      // }
     }
   
     draw(ctx) {
