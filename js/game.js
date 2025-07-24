@@ -73,7 +73,9 @@ export class Game {
     // Draw paddles and ball
     this.paddle.draw(this.context);
     this.cpu.draw(this.context);
-    this.ball.draw(this.context);
+    if (!this.isGameOver) {
+      this.ball.draw(this.context);
+    }
     // Draw winner message if game over
     if (this.isGameOver && this.winner) {
       this.context.fillStyle = '#fff';
