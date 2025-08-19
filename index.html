@@ -11,7 +11,34 @@
     <button id="startBtn" style="font-size: 1.5em; margin-bottom: 1em; padding: 0.5em 2em;">Start</button>
     <button id="optionsBtn" style="font-size: 1.5em; padding: 0.5em 2em;">Options</button>
   </div>
+  <div id="optionsMenu" style="display: none;">
+    <h1>Options</h1>
+    <label>
+        <input type="checkbox" id="musicCheckbox" checked> Enable Music
+    </label>
+    <label>
+        <input type="color" id="mainColor" value="#ffffff"> Main Color
+    </label>
+    <label>
+        <input type="number" id="targetScore" name="targetScore" value="10" min="1" max="20"> Target Score
+    </label>
+    <button id="backBtn">Back</button>
+</div>
   <canvas id="gameCanvas" width="800" height="600" style="display: none;"></canvas>
+
+  <audio loop id="gameMusic">
+    <source src="sound/8-bit-music.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="button-click-sound">
+    <source src="sound/click-button.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="score-sound">
+    <source src="sound/scale_e6.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="miss-sound">
+    <source src="sound/wobbler.mp3" type="audio/mpeg">
+  </audio>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

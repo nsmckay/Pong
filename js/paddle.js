@@ -8,7 +8,9 @@ export class Paddle {
     }
   
     draw(ctx) {
-      ctx.fillStyle = "#fff";
+      const rootStyles = getComputedStyle(document.documentElement);
+      const paddleColor = rootStyles.getPropertyValue('--main-color').trim();
+      ctx.fillStyle = paddleColor;
       ctx.fillRect(this.x, this.y, this.width, this.height);
     }
   }

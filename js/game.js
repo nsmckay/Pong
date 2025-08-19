@@ -39,18 +39,23 @@ export class Game {
     if (this.ball.x < 0) {
       this.cpuScore++;
       this.ball.reset(this.canvas.width / 2, this.canvas.height / 2);
+      const missSound = document.getElementById('miss-sound');
+      missSound.play();
     } else if (this.ball.x > this.canvas.width) {
       this.playerScore++;
       this.ball.reset(this.canvas.width / 2, this.canvas.height / 2);
+      const scoreSound = document.getElementById('score-sound');
+      scoreSound.play();
     }
     // Check win condition
-    if (this.playerScore >= 10) {
+    const targetScore = document.getElementById('targetScore').value
+    if (this.playerScore >= targetScore) {
       this.isGameOver = true;
       this.winner = 'Player';
       setTimeout(() => this.draw(), 0); // Ensure winner message is drawn
       setTimeout(() => window.location.reload(), 2000); // Reload after 2 seconds
       return;
-    } else if (this.cpuScore >= 10) {
+    } else if (this.cpuScore >= targetScore) {
       this.isGameOver = true;
       this.winner = 'CPU';
       setTimeout(() => this.draw(), 0);
@@ -64,7 +69,9 @@ export class Game {
   draw() {
     this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
     // Draw scores inside the play area
-    this.context.fillStyle = '#fff';
+    const rootStyles = getComputedStyle(document.documentElement);
+    const scoreColor = rootStyles.getPropertyValue('--main-color').trim();
+    this.context.fillStyle = scoreColor;
     this.context.font = '32px Arial';
     this.context.textAlign = 'left';
     this.context.fillText(this.playerScore, 40, 50);
@@ -78,7 +85,9 @@ export class Game {
     }
     // Draw winner message if game over
     if (this.isGameOver && this.winner) {
-      this.context.fillStyle = '#fff';
+      const rootStyles = getComputedStyle(document.documentElement);
+      const winnerColor = rootStyles.getPropertyValue('--main-color').trim();
+      this.context.fillStyle = winnerColor;
       this.context.font = '48px Arial';
       this.context.textAlign = 'center';
       this.context.fillText(`${this.winner} Wins!`, this.canvas.width / 2, this.canvas.height / 2);
